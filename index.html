@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHEDL SHOP</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #0d0d0d;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding-bottom: 90px;
+}
+
+header {
+    padding: 22px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #292929;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #ff7138;
+}
+
+.cart-icon {
+    background: #242424;
+    padding: 10px 14px;
+    border-radius: 12px;
+}
+
+.hero {
+    margin: 18px;
+    padding: 30px 22px;
+    min-height: 220px;
+    border-radius: 17px;
+    background:
+    radial-gradient(circle at 90% 20%, #71351e, transparent 45%),
+    linear-gradient(135deg, #292929, #111);
+    border: 1px solid #393939;
+}
+
+.hero-label {
+    color: #ff7138;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 39px;
+    line-height: 1.05;
+    letter-spacing: -2px;
+}
+
+.hero p {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.hero button {
+    background: #ff7138;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.section {
+    padding: 10px 18px;
+}
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 22px 0 16px;
+}
+
+.heading h2 {
+    font-size: 22px;
+}
+
+.heading span {
+    color: #ff7138;
+    font-size: 12px;
+}
+
+.categories {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+.category {
+    white-space: nowrap;
+    background: #222;
+    color: white;
+    border: 1px solid #333;
+    padding: 11px 17px;
+    border-radius: 25px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.product {
+    background: #191919;
+    border-radius: 13px;
+    overflow: hidden;
+    border: 1px solid #292929;
+}
+
+.product-image {
+    height: 155px;
+    background: linear-gradient(145deg, #383838, #151515);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #777;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.product-info {
+    padding: 12px;
+}
+
+.product-info h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.product-info p {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.price {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.add {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background: #ff7138;
+    color: white;
+    font-weight: bold;
+}
+
+nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: #171717;
+    border-top: 1px solid #333;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+}
+
+nav button {
+    color: #888;
+    background: none;
+    border: none;
+    font-size: 11px;
+}
+
+nav button.active {
+    color: #ff7138;
+}
+
+nav span {
+    display: block;
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.content {
+    padding: 20px 18px;
+}
+
+.cart-item, .order-item {
+    background: #1c1c1c;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.remove {
+    border: none;
+    background: #333;
+    color: white;
+    padding: 9px;
+    border-radius: 7px;
+}
+
+.total {
+    font-size: 21px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.checkout {
+    width: 100%;
+    background: #ff7138;
+    color: white;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    color: #888;
+    padding: 55px 10px;
+}
+
+.status {
+    color: #ff7138;
+    margin-top: 10px;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SHEDL<span>.</span></div>
+    <div class="cart-icon">🛒 <b id="count">0</b></div>
+</header>
+
+<div id="app"></div>
+
+<nav>
+    <button class="active" onclick="showPage('home',this)">
+        <span>⌂</span>Главная
+    </button>
+
+    <button onclick="showPage('catalog',this)">
+        <span>▦</span>Каталог
+    </button>
+
+    <button onclick="showPage('new',this)">
+        <span>✦</span>Новинки
+    </button>
+
+    <button onclick="showPage('cart',this)">
+        <span>🛒</span>Корзина
+    </button>
+
+    <button onclick="showPage('orders',this)">
+        <span>▤</span>Заказы
+    </button>
+</nav>
+
+<script>
+
+const products = [
+    {
+        id: 1,
+        name: "Кофта AMI",
+        size: "S",
+        price: 1400,
+        new: true
+    },
+    {
+        id: 2,
+        name: "Джинсы клёш",
+        size: "C",
+        price: 1900,
+        new: true
+    },
+    {
+        id: 3,
+        name: "Худи Oversize",
+        size: "M",
+        price: 1600,
+        new: false
+    },
+    {
+        id: 4,
+        name: "Футболка Basic",
+        size: "L",
+        price: 900,
+        new: true
+    }
+];
+
+let cart = [];
+let orders = [];
+
+const app = document.getElementById("app");
+
+function updateCount() {
+    document.getElementById("count").textContent = cart.length;
+}
+
+function productCard(p) {
+    return `
+    <div class="product">
+        <div class="product-image">SHEDL</div>
+
+        <div class="product-info">
+            <h3>${p.name}</h3>
+            <p>Размер: ${p.size}</p>
+
+            <div class="price">${p.price} грн</div>
+
+            <button class="add" onclick="addToCart(${p.id})">
+                В корзину
+            </button>
+        </div>
+    </div>
+    `;
+}
+
+function addToCart(id) {
+    const p = products.find(x => x.id === id);
+    cart.push(p);
+    updateCount();
+    alert("Добавлено в корзину!");
+}
+
+function showPage(page, button) {
+
+    document.querySelectorAll("nav button").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    if (button) button.classList.add("active");
+
+    if (page === "home") {
+        app.innerHTML = `
+        <div class="hero">
+            <div class="hero-label">SHEDL SHOP / 2026</div>
+            <h1>FIND<br>YOUR<br>STYLE.</h1>
+            <p>Твой стиль начинается здесь.</p>
+            <button onclick="showPage('catalog',document.querySelectorAll('nav button')[1])">
+                Смотреть каталог →
+            </button>
+        </div>
+
+        <div class="section">
+            <div class="heading">
+                <h2>Популярное</h2>
+                <span>SHEDL COLLECTION</span>
+            </div>
+
+            <div class="products">
+                ${products.slice(0,2).map(productCard).join("")}
+            </div>
+        </div>
+        `;
+    }
+
+    if (page === "catalog") {
+        app.innerHTML = `
+        <div class="section">
+            <div class="heading">
+                <h2>Каталог</h2>
+                <span>ВСЕ ТОВАРЫ</span>
+            </div>
+
+            <div class="categories">
+                <button class="category">Все</button>
+                <button class="category">Верх</button>
+                <button class="category">Низ</button>
+                <button class="category">Аксессуары</button>
+            </div>
+
+            <div class="products">
+                ${products.map(productCard).join("")}
+            </div>
+        </div>
+        `;
+    }
+
+    if (page === "new") {
+        app.innerHTML = `
+        <div class="section">
+            <div class="heading">
+                <h2>Новинки</h2>
+                <span>NEW DROP</span>
+            </div>
+
+            <div class="products">
+                ${products.filter(p => p.new).map(productCard).join("")}
+            </div>
+        </div>
+        `;
+    }
+
+    if (page === "cart") {
+        app.innerHTML = `
+        <div class="content">
+            <h2 class="heading">Корзина</h2>
+
+            ${cart.length ? cart.map((p,i) => `
+                <div class="cart-item">
+                    <div>
+                        <b>${p.name}</b>
+                        <p>${p.price} грн</p>
+                    </div>
+
+                    <button class="remove" onclick="removeItem(${i})">
+                        Удалить
+                    </button>
+                </div>
+            `).join("") : `
+                <div class="empty">Корзина пока пустая 🛒</div>
+            `}
+
+            ${cart.length ? `
+                <div class="total">
+                    Итого: ${cart.reduce((s,p)=>s+p.price,0)} грн
+                </div>
+
+                <button class="checkout" onclick="checkout()">
+                    Оформить заказ
+                </button>
+            ` : ""}
+        </div>
+        `;
+    }
+
+    if (page === "orders") {
+        app.innerHTML = `
+        <div class="content">
+            <h2 class="heading">Мои заказы</h2>
+
+            ${orders.length ? orders.map((o,i) => `
+                <div class="order-item">
+                    <b>Заказ №${i+1}</b>
+                    <p>${o.items.map(p=>p.name).join(", ")}</p>
+                    <p>Сумма: ${o.total} грн</p>
+                    <div class="status">${o.status}</div>
+                </div>
+            `).join("") : `
+                <div class="empty">У вас пока нет заказов</div>
+            `}
+        </div>
+        `;
+    }
+}
+
+function removeItem(index) {
+    cart.splice(index,1);
+    updateCount();
+    showPage("cart",document.querySelectorAll("nav button")[3]);
+}
+
+function checkout() {
+    if (!cart.length) return;
+
+    const total = cart.reduce((s,p)=>s+p.price,0);
+
+    orders.push({
+        items: [...cart],
+        total: total,
+        status: "Ожидает подтверждения"
+    });
+
+    cart = [];
+    updateCount();
+
+    alert("Заказ оформлен!");
+    showPage("orders",document.querySelectorAll("nav button")[4]);
+}
+
+showPage("home",document.querySelectorAll("nav button")[0]);
+
+</script>
+
+</body>
+</html>

@@ -17,11 +17,11 @@ body {
     background: #0d0d0d;
     color: white;
     font-family: Arial, sans-serif;
-    padding-bottom: 90px;
+    padding-bottom: 85px;
 }
 
 header {
-    padding: 22px 18px;
+    padding: 20px 18px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -42,6 +42,7 @@ header {
     background: #242424;
     padding: 10px 14px;
     border-radius: 12px;
+    cursor: pointer;
 }
 
 .hero {
@@ -134,7 +135,7 @@ header {
 }
 
 .product-image {
-    height: 155px;
+    height: 180px;
     background: linear-gradient(145deg, #383838, #151515);
     display: flex;
     justify-content: center;
@@ -143,6 +144,14 @@ header {
     font-size: 23px;
     font-weight: 900;
     letter-spacing: 3px;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 .product-info {
@@ -174,17 +183,20 @@ header {
     background: #ff7138;
     color: white;
     font-weight: bold;
+    cursor: pointer;
 }
 
 nav {
     position: fixed;
     bottom: 0;
+    left: 0;
     width: 100%;
     background: #171717;
     border-top: 1px solid #333;
     display: flex;
     justify-content: space-around;
     padding: 12px 0;
+    z-index: 10;
 }
 
 nav button {
@@ -192,6 +204,7 @@ nav button {
     background: none;
     border: none;
     font-size: 11px;
+    cursor: pointer;
 }
 
 nav button.active {
@@ -219,6 +232,7 @@ nav span {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
 }
 
 .remove {
@@ -227,6 +241,7 @@ nav span {
     color: white;
     padding: 9px;
     border-radius: 7px;
+    cursor: pointer;
 }
 
 .total {
@@ -243,6 +258,7 @@ nav span {
     border: none;
     border-radius: 10px;
     font-weight: bold;
+    cursor: pointer;
 }
 
 .empty {
@@ -256,6 +272,18 @@ nav span {
     margin-top: 10px;
     font-size: 13px;
 }
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background: #222;
+    color: white;
+    outline: none;
+}
+
 </style>
 </head>
 
@@ -263,7 +291,9 @@ nav span {
 
 <header>
     <div class="logo">SHEDL<span>.</span></div>
-    <div class="cart-icon">🛒 <b id="count">0</b></div>
+    <div class="cart-icon" onclick="openCart()">
+        🛒 <b id="count">0</b>
+    </div>
 </header>
 
 <div id="app"></div>
@@ -298,28 +328,32 @@ const products = [
         name: "Кофта AMI",
         size: "S",
         price: 1400,
-        new: true
+        new: true,
+        image: "ami.jpg"
     },
     {
         id: 2,
         name: "Джинсы клёш",
         size: "C",
         price: 1900,
-        new: true
+        new: true,
+        image: "jeans.jpg"
     },
     {
         id: 3,
         name: "Худи Oversize",
         size: "M",
         price: 1600,
-        new: false
+        new: false,
+        image: ""
     },
     {
         id: 4,
         name: "Футболка Basic",
         size: "L",
         price: 900,
-        new: true
+        new: true,
+        image: "tshirt.jpg"
     }
 ];
 
@@ -335,7 +369,13 @@ function updateCount() {
 function productCard(p) {
     return `
     <div class="product">
-        <div class="product-image">SHEDL</div>
+
+        <div class="product-image">
+            ${p.image
+                ? `<img src="${p.image}" alt="${p.name}"
+                   onerror="this.style.display='none';this.parentElement.textContent='SHEDL';">`
+                : "SHEDL"}
+        </div>
 
         <div class="product-info">
             <h3>${p.name}</h3>
@@ -347,6 +387,7 @@ function productCard(p) {
                 В корзину
             </button>
         </div>
+
     </div>
     `;
 }
@@ -356,6 +397,10 @@ function addToCart(id) {
     cart.push(p);
     updateCount();
     alert("Добавлено в корзину!");
+}
+
+function openCart() {
+    showPage("cart", document.querySelectorAll("nav button")[3]);
 }
 
 function showPage(page, button) {
@@ -372,6 +417,7 @@ function showPage(page, button) {
             <div class="hero-label">SHEDL SHOP / 2026</div>
             <h1>FIND<br>YOUR<br>STYLE.</h1>
             <p>Твой стиль начинается здесь.</p>
+
             <button onclick="showPage('catalog',document.querySelectorAll('nav button')[1])">
                 Смотреть каталог →
             </button>
@@ -443,9 +489,9 @@ function showPage(page, button) {
                         Удалить
                     </button>
                 </div>
-            `).join("") : `
-                <div class="empty">Корзина пока пустая 🛒</div>
-            `}
+            `).join("") :
+                `<div class="empty">Корзина пока пустая 🛒</div>`
+            }
 
             ${cart.length ? `
                 <div class="total">
@@ -472,9 +518,9 @@ function showPage(page, button) {
                     <p>Сумма: ${o.total} грн</p>
                     <div class="status">${o.status}</div>
                 </div>
-            `).join("") : `
-                <div class="empty">У вас пока нет заказов</div>
-            `}
+            `).join("") :
+                `<div class="empty">У вас пока нет заказов</div>`
+            }
         </div>
         `;
     }

@@ -135,22 +135,18 @@ header {
 }
 
 .product-image {
-    height: 180px;
-    background: linear-gradient(145deg, #383838, #151515);
+    height: 220px;
+    background: #202020;
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #777;
-    font-size: 23px;
-    font-weight: 900;
-    letter-spacing: 3px;
     overflow: hidden;
 }
 
 .product-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
 }
 
@@ -272,18 +268,6 @@ nav span {
     margin-top: 10px;
     font-size: 13px;
 }
-
-input {
-    width: 100%;
-    padding: 14px;
-    margin: 8px 0;
-    border-radius: 8px;
-    border: 1px solid #333;
-    background: #222;
-    color: white;
-    outline: none;
-}
-
 </style>
 </head>
 
@@ -325,35 +309,19 @@ input {
 const products = [
     {
         id: 1,
-        name: "Кофта AMI",
+        name: "Кофта AMI Paris",
         size: "S",
         price: 1400,
         new: true,
-        image: "ami.jpg"
+        image: "IMG_20261223_133617_363.jpg"
     },
     {
         id: 2,
-        name: "Джинсы клёш",
+        name: "Джинсы клёш Purple Brand",
         size: "C",
         price: 1900,
         new: true,
-        image: "jeans.jpg"
-    },
-    {
-        id: 3,
-        name: "Худи Oversize",
-        size: "M",
-        price: 1600,
-        new: false,
-        image: ""
-    },
-    {
-        id: 4,
-        name: "Футболка Basic",
-        size: "L",
-        price: 900,
-        new: true,
-        image: "tshirt.jpg"
+        image: "IMG_20261223_133620_576.jpg"
     }
 ];
 
@@ -371,10 +339,8 @@ function productCard(p) {
     <div class="product">
 
         <div class="product-image">
-            ${p.image
-                ? `<img src="${p.image}" alt="${p.name}"
-                   onerror="this.style.display='none';this.parentElement.textContent='SHEDL';">`
-                : "SHEDL"}
+            <img src="${p.image}" alt="${p.name}"
+            onerror="this.style.display='none';this.parentElement.textContent='SHEDL';">
         </div>
 
         <div class="product-info">
@@ -430,7 +396,7 @@ function showPage(page, button) {
             </div>
 
             <div class="products">
-                ${products.slice(0,2).map(productCard).join("")}
+                ${products.map(productCard).join("")}
             </div>
         </div>
         `;
@@ -448,7 +414,6 @@ function showPage(page, button) {
                 <button class="category">Все</button>
                 <button class="category">Верх</button>
                 <button class="category">Низ</button>
-                <button class="category">Аксессуары</button>
             </div>
 
             <div class="products">

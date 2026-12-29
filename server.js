@@ -4,19 +4,15 @@ const TelegramBot = require("node-telegram-bot-api");
 const cors = require("cors");
 
 const app = express();
-
 app.use(cors());
 app.use(express.json());
 
 const TOKEN = process.env.BOT_TOKEN;
 const MANAGER_USERNAME = "shedl777";
 
-if (!TOKEN) {
-  throw new Error("Не задан BOT_TOKEN");
-}
+if (!TOKEN) throw new Error("Не задан BOT_TOKEN");
 
 const bot = new TelegramBot(TOKEN, { polling: true });
-
 let managerChatId = null;
 
 bot.onText(/\/start/, (msg) => {
@@ -42,21 +38,37 @@ app.post("/api/order", async (req, res) => {
       });
     }
 
-    const order = req.body;
+    const o = req.body;
 
-    if (!order || !Array.isArray(order.items) || order.items.length === 0) {
-      return res.status(400).json({ error: "Пустой заказ" });
+    if (
+      !o ||
+      !Array.isArray(o.items) ||
+      !o.items.length ||
+      !o.customerName ||
+      !o.phone ||
+      !o.city ||
+      !o.delivery ||
+      !o.branch ||
+      !o.payment
+    ) {
+      return res.status(400).json({ error: "Заполните все обязательные поля" });
     }
 
-    const items = order.items.map(item =>
-      `${item.name} — ${item.price} грн`
+    const items = o.items.map((item, i) =>
+      `${i + 1}. ${item.name} (${item.size}) — ${item.price} грн`
     ).join("\n");
 
     const message =
       "🛍 НОВЫЙ ЗАКАЗ SHEDL SHOP\n\n" +
-      items +
-      "\n\n💰 Итого: " + order.total + " грн" +
-      "\n\n📦 Новый заказ";
+      "👤 Имя: " + o.customerName + "\n" +
+      "📞 Телефон: " + o.phone + "\n" +
+      "🏙 Город: " + o.city + "\n" +
+      "📦 Доставка: " + o.delivery + "\n" +
+      "🏤 Отделение/индекс: " + o.branch + "\n" +
+      "💳 Оплата: " + o.payment + "\n\n" +
+      "🛒 ТОВАРЫ:\n" + items + "\n\n" +
+      "💰 Итого: " + o.total + " грн\n" +
+      "💬 Комментарий: " + (o.comment || "Нет");
 
     await bot.sendMessage(managerChatId, message);
 
@@ -68,7 +80,6 @@ app.post("/api/order", async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-
 app.listen(PORT, () => {
   console.log("SHEDL SHOP server started on port " + PORT);
 });
